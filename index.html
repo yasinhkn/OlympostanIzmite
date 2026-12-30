@@ -301,8 +301,9 @@ h1{
 }
 .clue-text{
   margin:.25rem 0 1rem;
-  font-size:1.05rem;
+  font-size:1.03rem;
   line-height:1.58;
+  white-space:pre-line;
 }
 .place-name{
   display:inline-block;
@@ -699,36 +700,36 @@ const ICONS = {
 
 const S = [
   {
-    clue: "Tanrıların saati yoktur ama ölümlülerin var. Taştan bir bekçi, padişahın küçük kasrının yanında zamanı sayar.",
+    clue: "Tanrı münezzehtir ondan, insan ise ona bağımlı.\nÖyle ki dikmiştir 16,4 metrelik kadranı.\nŞehrin simgesi, günbatımı ânı.\nUzaktan bile görürsün yanan ışıklarını.",
     ans: ["saat"],
     place: "Saat Kulesi",
-    task: "Helios’un arabası batarken birlikte izleyin ve 2027 için birer dilek söyleyin.",
+    task: "Helios’un arabası batarken birlikte izleyin ve 2027 için birer dilek yazıp birbirinize verin.",
     clueArt: { img: "images/chronos.png", god: "Khronos", sym: "hourglass" },
     taskArt: { img: "images/apollo.png", god: "Helios", sym: "sun" }
   },
   {
-    clue: "Hermes’in yolu: arabasız, kalabalık, ulu ağaçların altından uzanır.",
+    clue: "Ne ray kaldı altında, ne tren sesi.\nÇınarlar gölgesinde şehrin ahalisi.\nAdını sadece yürüdüğünde hak edersin.\nKanatlarını çıkarıp Addax'a doğru yol aldığı yer Hermes'in",
     ans: ["yuruyus", "cinar"],
     place: "Yürüyüş Yolu",
-    task: "Hermes görevi: birbirinize yoldan geçen birinin uydurma destanını anlatın.",
+    task: "Hermes görevi: birbirinize yoldan geçen birinin yılbaşı günü destanını anlatın.",
     clueArt: { img: "images/hermes.png", god: "Hermes", sym: "wing" },
     taskArt: { img: "images/hermes.png", god: "Hermes", sym: "wing" }
   },
   {
-    clue: "Demeter’in sofrası kurulu, Hephaistos’un ateşi yanıyor. Açlığını Yusuf adlı bir ölümlü dindirir.",
-    ans: ["yusuf"],
-    place: "Köfteci Yusuf",
-    task: "Zagreus gibi sor: karşındakinin bu yıldan en sevdiği anı ne?",
-    clueArt: { img: "images/demeter.png", god: "Demeter", sym: "wheat" },
-    taskArt: { img: "images/zagreus.png", god: "Zagreus", sym: "laurel" }
-  },
-  {
-    clue: "Tanrıların içkisi ambrosia, ölümlülerde sıcak ve kahverengidir. Adı Gana’nın başkentine benzeyen tapınağı bul.",
-    ans: ["accra", "akra"],
+    clue: "Tanrıların içkisi ambrosia,\nölümlülerde sıcak ve kahverengidir.\nİçkinin bulunduğu yer,\nGana’nın başkentiyle sesteştir.",
+    ans: ["accra", "akra", "sicak cikolata"],
     place: "Accra Chocolate",
-    task: "İlk yudumda karşındakine bir tanrı unvanı ver ve nedenini söyle.",
+    task: "İlk yudumda karşındakine en saçma/tatlı alışkanlığıyla bir tanrı unvanı ver ve nedenini söyle.",
     clueArt: { img: "images/dionysus.png", god: "Dionysos", sym: "chalice" },
     taskArt: { img: "images/dionysus.png", god: "Ambrosia", sym: "chalice" }
+  },
+  {
+    clue: "Ne Olimpos'un nektarı keser bu açlığı, ne de ambrosia,\nMasa kurulur, duman tüter ızgarada.\nAdı bir peygamberden gelir ama işi köftedir,\nKarnı zil çalan ölümlülerin sığınağı neresidir?",
+    ans: ["yusuf"],
+    place: "Köfteci Yusuf",
+    task: "Zagreus gibi sor: Karşındakinin bu sene gerçekleştirmekten haz duyduğu başarı nedir?",
+    clueArt: { img: "images/demeter.png", god: "Demeter", sym: "wheat" },
+    taskArt: { img: "images/zagreus.png", god: "Zagreus", sym: "laurel" }
   },
   {
     clue: "Poseidon’un kıyısında, eskiden kâğıt üreten devlerin bahçesi var.",
@@ -742,7 +743,7 @@ const S = [
     clue: "Nyks’in hiç kapanmayan evi: gece boyu uyumayanların sığınağı.",
     ans: ["sekafe", "secafe"],
     place: "Sekafe",
-    task: "Eos gelene kadar: bingo sayımı ve 2027’nin ilk fotoğrafı.",
+    task: "Eos gelene kadar: 36 Soruda Aşk oynayın ve 2027'nin ilk fotoğrafını ikonik bir biçimde çekin.",
     clueArt: { img: "images/nyx.png", god: "Nyks", sym: "moon" },
     taskArt: { img: "images/nyx.png", god: "Nyks & Eos", sym: "moon" }
   }
