@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olympos’tan İzmit’e</title>
+<meta name="claude:search" content="Mitoloji temalı yılbaşı ipucu avı ve 3x3 bingo. Bilmeceyi çözüp durağa gidince sonraki ipucu açılır.">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#e9e1d2;
+  --bg-2:#dfd4c0;
+  --ink:#241914;
+  --muted:#6d5444;
+  --clay:#a8431f;
+  --clay-soft:rgba(168,67,31,.13);
+  --gold:#b8862b;
+  --gold-soft:rgba(184,134,43,.18);
+  --card:#f9f4ea;
+  --card-2:#f1e8d8;
+  --border:rgba(168,67,31,.42);
+  --shadow:0 10px 28px rgba(45,24,14,.12);
+  --p1:#1d6fd1;
+  --p1-dark:#124c94;
+  --p2:#a93f9e;
+  --p2-dark:#76276e;
+  --char-op:.28;
+  --bingo-op:.34;
+  --scrim:linear-gradient(105deg,rgba(249,244,234,.92) 0%,rgba(249,244,234,.68) 48%,rgba(249,244,234,.10) 100%);
+  --bingo-scrim:linear-gradient(180deg,rgba(249,244,234,.08) 0%,rgba(249,244,234,.38) 58%,rgba(249,244,234,.88) 100%);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#130f0d;
+    --bg-2:#1b1411;
+    --ink:#f3e4cd;
+    --muted:#bfa78e;
+    --clay:#e07a45;
+    --clay-soft:rgba(224,122,69,.16);
+    --gold:#e2b254;
+    --gold-soft:rgba(226,178,84,.18);
+    --card:#211915;
+    --card-2:#2a201b;
+    --border:rgba(224,122,69,.42);
+    --shadow:0 12px 32px rgba(0,0,0,.45);
+    --char-op:.40;
+    --bingo-op:.44;
+    --scrim:linear-gradient(105deg,rgba(33,25,21,.90) 0%,rgba(33,25,21,.64) 48%,rgba(33,25,21,.08) 100%);
+    --bingo-scrim:linear-gradient(180deg,rgba(33,25,21,.06) 0%,rgba(33,25,21,.36) 56%,rgba(18,12,9,.90) 100%);
+  }
+}
+:root[data-theme=dark]{
+  --bg:#130f0d;
+  --bg-2:#1b1411;
+  --ink:#f3e4cd;
+  --muted:#bfa78e;
+  --clay:#e07a45;
+  --clay-soft:rgba(224,122,69,.16);
+  --gold:#e2b254;
+  --gold-soft:rgba(226,178,84,.18);
+  --card:#211915;
+  --card-2:#2a201b;
+  --border:rgba(224,122,69,.42);
+  --shadow:0 12px 32px rgba(0,0,0,.45);
+  --char-op:.40;
+  --bingo-op:.44;
+  --scrim:linear-gradient(105deg,rgba(33,25,21,.90) 0%,rgba(33,25,21,.64) 48%,rgba(33,25,21,.08) 100%);
+  --bingo-scrim:linear-gradient(180deg,rgba(33,25,21,.06) 0%,rgba(33,25,21,.36) 56%,rgba(18,12,9,.90) 100%);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:
+    radial-gradient(circle at 12% 8%,var(--gold-soft),transparent 42%),
+    radial-gradient(circle at 88% 92%,var(--clay-soft),transparent 45%),
+    linear-gradient(180deg,var(--bg),var(--bg-2));
+  color:var(--ink);
+  font:16.5px/1.55 Georgia,"Times New Roman",serif;
+  -webkit-font-smoothing:antialiased;
+}
+main{max-width:32rem;margin:auto;padding:1rem 1rem 2.2rem}
+
+/* Header & Greek Meander */
+.hero{
+  position:relative;
+  text-align:center;
+  padding:.4rem 0 .9rem;
+  margin-bottom:1rem;
+}
+.hero-top{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.4rem;
+  font-size:.68rem;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+  margin-bottom:.25rem;
+  padding:0 2.5rem;
+}
+.theme-btn{
+  position:absolute;
+  top:.2rem;
+  right:0;
+  width:2.1rem;
+  height:2.1rem;
+  border-radius:999px;
+  border:1.5px solid var(--border);
+  background:var(--card);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  padding:0;
+  cursor:pointer;
+  font-size:.95rem;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  transition:transform .15s ease,border-color .15s ease;
+}
+.theme-btn:active{transform:scale(.92)}
+h1{
+  font-size:1.85rem;
+  line-height:1.15;
+  color:var(--clay);
+  margin:.15rem 0 .55rem;
+  letter-spacing:.02em;
+  text-shadow:0 1px 0 rgba(255,255,255,.15);
+}
+.meander{
+  height:12px;
+  width:100%;
+  opacity:.72;
+  background-repeat:repeat-x;
+  background-position:center;
+  background-size:28px 12px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='12' viewBox='0 0 28 12'%3E%3Cpath d='M0 10h8V2h12v6h-6V5h3v1h-1v1h3V3H9v8h19' fill='none' stroke='%23b8862b' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* Progress Trail */
+.trail{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px;
+  margin:0 0 .9rem;
+  padding:0 .2rem;
+}
+.step-dot{
+  flex:1;
+  display:flex;
+  align-items:center;
+}
+.step-dot:last-child{flex:0 0 auto}
+.dot{
+  width:1.7rem;
+  height:1.7rem;
+  border-radius:999px;
+  border:1.5px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  font-size:.76rem;
+  font-weight:700;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  transition:all .25s ease;
+}
+.dot.done{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#1a120d;
+}
+.dot.now{
+  background:var(--clay);
+  border-color:var(--gold);
+  color:#fff;
+  box-shadow:0 0 0 3px var(--gold-soft);
+  transform:scale(1.08);
+}
+.line{
+  height:2px;
+  flex:1;
+  background:var(--border);
+  margin:0 4px;
+  border-radius:2px;
+}
+.line.done{background:var(--gold)}
+
+/* Hunt Card */
+#hunt{
+  position:relative;
+  overflow:hidden;
+  background:var(--card);
+  border:2px solid var(--clay);
+  border-radius:14px;
+  padding:1.15rem 1.15rem 1.2rem;
+  box-shadow:var(--shadow);
+  min-height:15.5rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+#hunt::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid var(--gold-soft);
+  border-radius:9px;
+  pointer-events:none;
+  z-index:3;
+}
+.hunt-art{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.hunt-art img{
+  position:absolute;
+  right:-4%;
+  bottom:-4%;
+  height:104%;
+  max-width:74%;
+  object-fit:contain;
+  object-position:right bottom;
+  opacity:var(--char-op);
+  filter:saturate(1.05) contrast(1.04);
+  transition:opacity .35s ease,transform .45s ease;
+  user-select:none;
+}
+.hunt-art::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--scrim);
+}
+.hunt-watermark{
+  position:absolute;
+  left:.7rem;
+  bottom:.5rem;
+  width:4.2rem;
+  height:4.2rem;
+  color:var(--gold);
+  opacity:.08;
+  pointer-events:none;
+  z-index:1;
+}
+.hunt-inner{
+  position:relative;
+  z-index:2;
+  animation:cardReveal .32s ease;
+}
+@keyframes cardReveal{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hunt-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.45rem;
+  margin-bottom:.75rem;
+}
+.stop-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--clay);
+  background:var(--clay-soft);
+  border:1px solid var(--border);
+  padding:.22rem .6rem;
+  border-radius:999px;
+}
+.deity-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:.38rem;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--gold);
+  background:var(--gold-soft);
+  border:1px solid rgba(184,134,43,.35);
+  padding:.22rem .62rem;
+  border-radius:999px;
+}
+.deity-pill svg{
+  width:15px;
+  height:15px;
+  flex-shrink:0;
+}
+.clue-text{
+  margin:.25rem 0 1rem;
+  font-size:1.05rem;
+  line-height:1.58;
+}
+.place-name{
+  display:inline-block;
+  color:var(--clay);
+  font-size:1.18rem;
+  border-bottom:2px solid var(--gold);
+  padding-bottom:1px;
+}
+.err-msg{
+  min-height:1.3rem;
+  margin:.55rem 0 0;
+  font-size:.88rem;
+  font-style:italic;
+  color:var(--clay);
+}
+
+button,input{
+  font:inherit;
+  color:inherit;
+  border:2px solid var(--clay);
+  background:var(--card);
+  border-radius:10px;
+  padding:.72rem .85rem;
+}
+input{
+  width:100%;
+  margin-bottom:.65rem;
+  background:rgba(255,255,255,.55);
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]) input{background:rgba(15,10,8,.55)}
+}
+:root[data-theme=dark] input{background:rgba(15,10,8,.55)}
+input:focus{
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px var(--gold-soft);
+}
+.go{
+  background:linear-gradient(135deg,var(--clay),#8f3213);
+  color:#fff8ee;
+  border-color:var(--clay);
+  width:100%;
+  font-weight:700;
+  letter-spacing:.03em;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(168,67,31,.25);
+  transition:transform .12s ease,filter .15s ease;
+}
+.go:active{transform:scale(.985);filter:brightness(.95)}
+
+/* Bingo Header & Scoreboard */
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:.6rem;
+  margin:1.75rem 0 .45rem;
+  border-bottom:1.5px solid var(--border);
+  padding-bottom:.4rem;
+}
+h2{
+  margin:0;
+  font-size:1.35rem;
+  color:var(--clay);
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+}
+.scores{
+  display:flex;
+  gap:.4rem;
+  font-size:.8rem;
+  font-weight:700;
+}
+.score-pill{
+  padding:.2rem .55rem;
+  border-radius:999px;
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  gap:.3rem;
+}
+.score-p1{background:var(--p1)}
+.score-p2{background:var(--p2)}
+.scores-wrap{
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+}
+.edit-names-btn{
+  border:1.5px solid var(--border);
+  background:var(--card);
+  color:var(--muted);
+  border-radius:999px;
+  width:1.75rem;
+  height:1.75rem;
+  padding:0;
+  display:grid;
+  place-items:center;
+  font-size:.78rem;
+  cursor:pointer;
+}
+.edit-names-btn:active{transform:scale(.92)}
+
+/* Name Entry Modal */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(14,10,8,.76);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1.1rem;
+}
+.modal-backdrop[hidden]{display:none}
+.modal-card{
+  position:relative;
+  width:100%;
+  max-width:24rem;
+  background:var(--card);
+  border:2px solid var(--clay);
+  border-radius:16px;
+  padding:1.35rem 1.25rem 1.25rem;
+  box-shadow:0 18px 44px rgba(0,0,0,.45);
+  animation:cardReveal .25s ease;
+}
+.modal-card::before{
+  content:"";
+  position:absolute;
+  inset:5px;
+  border:1px solid var(--gold-soft);
+  border-radius:11px;
+  pointer-events:none;
+}
+.modal-eyebrow{
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:700;
+  text-align:center;
+  margin-bottom:.2rem;
+}
+.modal-title{
+  margin:0 0 .35rem;
+  text-align:center;
+  font-size:1.45rem;
+  color:var(--clay);
+}
+.modal-desc{
+  margin:0 0 1rem;
+  text-align:center;
+  font-size:.88rem;
+  color:var(--muted);
+}
+.field-label{
+  display:flex;
+  align-items:center;
+  gap:.45rem;
+  font-size:.82rem;
+  font-weight:700;
+  margin:0 0 .3rem;
+}
+.swatch{
+  width:.72rem;
+  height:.72rem;
+  border-radius:999px;
+  display:inline-block;
+}
+.swatch-p1{background:var(--p1)}
+.swatch-p2{background:var(--p2)}
+.bingo-hint{
+  margin:.35rem 0 .85rem;
+  font-size:.88rem;
+  color:var(--muted);
+}
+
+/* 3x3 Bingo Grid */
+#grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.bcard{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:1/1.06;
+  padding:.42rem .38rem .44rem;
+  border-radius:12px;
+  border:1.8px solid var(--border);
+  background:var(--card);
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(30,16,10,.09);
+  transition:transform .14s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.bcard:active{transform:scale(.96)}
+.bcard-art{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center 28%;
+  opacity:var(--bingo-op);
+  pointer-events:none;
+  transition:opacity .22s ease,transform .25s ease,filter .22s ease;
+  padding:4px 2px 10px;
+}
+.bcard::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--bingo-scrim);
+  pointer-events:none;
+  z-index:1;
+}
+.bcard-top{
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+}
+.bcard-sym{
+  width:22px;
+  height:22px;
+  border-radius:999px;
+  background:var(--card);
+  border:1px solid var(--gold-soft);
+  color:var(--clay);
+  display:grid;
+  place-items:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.1);
+}
+.bcard-sym svg{width:13px;height:13px}
+.bcard-pts{
+  font-size:.66rem;
+  font-weight:700;
+  letter-spacing:.04em;
+  color:var(--gold);
+  background:var(--card);
+  border:1px solid var(--gold-soft);
+  padding:1px 5px;
+  border-radius:999px;
+  line-height:1.25;
+}
+.bcard-body{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.bcard-title{
+  font-size:.73rem;
+  font-weight:700;
+  line-height:1.2;
+  overflow-wrap:anywhere;
+}
+.bcard-god{
+  font-size:.62rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--clay);
+  font-weight:700;
+}
+
+/* Claimed states */
+.bcard[data-s="1"]{
+  background:linear-gradient(155deg,var(--p1),var(--p1-dark));
+  border-color:#69a9f5;
+  color:#fff;
+  box-shadow:0 5px 14px rgba(29,111,209,.35);
+}
+.bcard[data-s="2"]{
+  background:linear-gradient(155deg,var(--p2),var(--p2-dark));
+  border-color:#e48ad9;
+  color:#fff;
+  box-shadow:0 5px 14px rgba(169,63,158,.35);
+}
+.bcard[data-s="1"]::after{
+  background:linear-gradient(180deg,rgba(18,76,148,.12) 0%,rgba(18,76,148,.48) 55%,rgba(11,48,96,.88) 100%);
+}
+.bcard[data-s="2"]::after{
+  background:linear-gradient(180deg,rgba(118,39,110,.12) 0%,rgba(118,39,110,.48) 55%,rgba(74,20,69,.88) 100%);
+}
+.bcard[data-s="1"] .bcard-art,
+.bcard[data-s="2"] .bcard-art{
+  opacity:.24;
+  filter:brightness(1.12) contrast(1.06);
+}
+.bcard[data-s="1"] .bcard-god,
+.bcard[data-s="2"] .bcard-god{
+  color:#ffe6a7;
+}
+.bcard[data-s="1"] .bcard-sym,
+.bcard[data-s="2"] .bcard-sym,
+.bcard[data-s="1"] .bcard-pts,
+.bcard[data-s="2"] .bcard-pts{
+  background:rgba(0,0,0,.28);
+  border-color:rgba(255,255,255,.32);
+  color:#fff;
+}
+
+/* Footer Reset */
+.footer-actions{
+  margin-top:1.35rem;
+  text-align:center;
+}
+#reset{
+  font-size:.86rem;
+  padding:.55rem 1.05rem;
+  border-color:var(--border);
+  color:var(--muted);
+  background:transparent;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+#reset.armed{
+  background:var(--clay);
+  border-color:var(--clay);
+  color:#fff;
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="hero-top">✦ 31 ARALIK · YILBAŞI ROTASI ✦</div>
+    <button class="theme-btn" id="themeBtn" aria-label="Tema değiştir" title="Tema değiştir">🌙</button>
+    <h1>Olympos’tan İzmit’e</h1>
+    <div class="meander" aria-hidden="true"></div>
+  </header>
+
+  <nav class="trail" id="trail" aria-label="Durak ilerlemesi"></nav>
+  <section id="hunt" aria-live="polite"></section>
+
+  <div class="section-head">
+    <h2>⚡ Olympos Bingo</h2>
+    <div class="scores-wrap">
+      <div class="scores" id="scores"></div>
+      <button type="button" class="edit-names-btn" id="editNamesBtn" aria-label="İsimleri düzenle" title="İsimleri düzenle">✎</button>
+    </div>
+  </div>
+  <p class="bingo-hint" id="bingoHint"></p>
+  <div id="grid"></div>
+
+  <div class="footer-actions">
+    <button id="reset">Her şeyi sıfırla</button>
+  </div>
+</main>
+
+<div class="modal-backdrop" id="nameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <form class="modal-card" id="nameForm">
+    <div class="modal-eyebrow">✦ OLYMPOS YOLCULARI ✦</div>
+    <h2 class="modal-title" id="modalTitle">Oyuncu İsimleri</h2>
+    <p class="modal-desc">Bingo puan takibi için iki yolcunun adını girin.</p>
+    <label class="field-label" for="p1Input"><span class="swatch swatch-p1"></span> Kullanıcı 1 (Mavi)</label>
+    <input id="p1Input" maxlength="16" placeholder="Kullanıcı 1" autocomplete="off">
+    <label class="field-label" for="p2Input"><span class="swatch swatch-p2"></span> Kullanıcı 2 (Pembe)</label>
+    <input id="p2Input" maxlength="16" placeholder="Kullanıcı 2" autocomplete="off">
+    <button type="submit" class="go">Yolculuğa başla</button>
+  </form>
+</div>
+
+<script>
+const ICONS = {
+  hourglass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 5 5 5 5 0 0 0 5-5V2M7 22v-4a5 5 0 0 1 5-5 5 5 0 0 1 5 5v4"/><path d="M9.5 19h5"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>`,
+  wing: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-1 7-4 10-9 2-3 5-5 8-5-1 4-3 7-7 9 2 0 4-.5 5-1-1 3-4 5-8 5 1 1 3 1 4 1-2 2-6 3-12 0z"/></svg>`,
+  bolt: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 13.5h6.2L8.8 22 20 10.2h-6.3L13.5 2z"/></svg>`,
+  cerberus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l-1-5 3 2 2-2 1 5M15 15l1-5 2 2 3-2-1 5M8.5 14l1-7 2.5 2.5L14.5 7l1 7"/><path d="M5 17c2.5 2.5 11.5 2.5 14 0"/></svg>`,
+  globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="10" r="7"/><ellipse cx="12" cy="10" rx="3.2" ry="7"/><path d="M5.5 10h13M8 21l4-4 4 4"/></svg>`,
+  owl: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5l2 2h8l2-2v9a6 6 0 0 1-12 0V5z"/><circle cx="9.5" cy="11" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/><path d="M12 12.5l-1 1.8h2l-1-1.8zM9 20l1-2M15 20l-1-2"/></svg>`,
+  forge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2 2.5 4 4.5 4 7a4 4 0 1 1-8 0c0-1.4.6-2.8 1.5-4 .2 1.2 1 1.8 1.5 1.8C11.7 7.8 12 6 12 3z"/><path d="M5 17h14l-1.5 3.5h-11L5 17z"/></svg>`,
+  trident: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 5v4a6 6 0 0 0 12 0V5M6 5l-1.5 2M18 5l1.5 2M12 3l-1.5 2M12 3l1.5 2"/></svg>`,
+  mirror: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><ellipse cx="12" cy="9.5" rx="5.5" ry="6.5"/><path d="M12 16v6M9.5 20h5M9.5 7.5l2-2"/></svg>`,
+  bow: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19C4 13 7 6 14 4c-1 6 1 11 5 14"/><path d="M6 19L19 6M15 6h4v4"/></svg>`,
+  wheat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V5M12 9c-3 0-4.5-1.5-4.5-4 2.5 0 4.5 1.5 4.5 4zM12 9c3 0 4.5-1.5 4.5-4-2.5 0-4.5 1.5-4.5 4zM12 14c-3 0-4.5-1.5-4.5-4 2.5 0 4.5 1.5 4.5 4zM12 14c3 0 4.5-1.5 4.5-4-2.5 0-4.5 1.5-4.5 4z"/></svg>`,
+  laurel: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20c-4-3-5-9-2-15M16 20c4-3 5-9 2-15M7 10l-3-1M6 14l-3 0M17 10l3-1M18 14l3 0M9 20h6"/></svg>`,
+  chalice: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v4a6 6 0 0 1-12 0V3zM12 13v7M8 20h8"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 5v3M15.5 6.5h3"/></svg>`
+};
+
+const S = [
+  {
+    clue: "Tanrıların saati yoktur ama ölümlülerin var. Taştan bir bekçi, padişahın küçük kasrının yanında zamanı sayar.",
+    ans: ["saat"],
+    place: "Saat Kulesi",
+    task: "Helios’un arabası batarken birlikte izleyin ve 2027 için birer dilek söyleyin.",
+    clueArt: { img: "images/chronos.png", god: "Khronos", sym: "hourglass" },
+    taskArt: { img: "images/apollo.png", god: "Helios", sym: "sun" }
+  },
+  {
+    clue: "Hermes’in yolu: arabasız, kalabalık, ulu ağaçların altından uzanır.",
+    ans: ["yuruyus", "cinar"],
+    place: "Yürüyüş Yolu",
+    task: "Hermes görevi: birbirinize yoldan geçen birinin uydurma destanını anlatın.",
+    clueArt: { img: "images/hermes.png", god: "Hermes", sym: "wing" },
+    taskArt: { img: "images/hermes.png", god: "Hermes", sym: "wing" }
+  },
+  {
+    clue: "Demeter’in sofrası kurulu, Hephaistos’un ateşi yanıyor. Açlığını Yusuf adlı bir ölümlü dindirir.",
+    ans: ["yusuf"],
+    place: "Köfteci Yusuf",
+    task: "Zagreus gibi sor: karşındakinin bu yıldan en sevdiği anı ne?",
+    clueArt: { img: "images/demeter.png", god: "Demeter", sym: "wheat" },
+    taskArt: { img: "images/zagreus.png", god: "Zagreus", sym: "laurel" }
+  },
+  {
+    clue: "Tanrıların içkisi ambrosia, ölümlülerde sıcak ve kahverengidir. Adı Gana’nın başkentine benzeyen tapınağı bul.",
+    ans: ["accra", "akra"],
+    place: "Accra Chocolate",
+    task: "İlk yudumda karşındakine bir tanrı unvanı ver ve nedenini söyle.",
+    clueArt: { img: "images/dionysus.png", god: "Dionysos", sym: "chalice" },
+    taskArt: { img: "images/dionysus.png", god: "Ambrosia", sym: "chalice" }
+  },
+  {
+    clue: "Poseidon’un kıyısında, eskiden kâğıt üreten devlerin bahçesi var.",
+    ans: ["seka park", "sekapark"],
+    place: "Sekapark sahili",
+    task: "Termostan çayları doldurun. Pandora’nın kutusu açılıyor: hediye vakti.",
+    clueArt: { img: "images/poseidon.png", god: "Poseidon", sym: "trident" },
+    taskArt: { img: "images/poseidon.png", god: "Poseidon", sym: "trident" }
+  },
+  {
+    clue: "Nyks’in hiç kapanmayan evi: gece boyu uyumayanların sığınağı.",
+    ans: ["sekafe", "secafe"],
+    place: "Sekafe",
+    task: "Eos gelene kadar: bingo sayımı ve 2027’nin ilk fotoğrafı.",
+    clueArt: { img: "images/nyx.png", god: "Nyks", sym: "moon" },
+    taskArt: { img: "images/nyx.png", god: "Nyks & Eos", sym: "moon" }
+  }
+];
+
+const B = [
+  { title: "Koşturan kurye", god: "Hermes", pts: "I", val: 1, img: "images/hermes.png", sym: "wing" },
+  { title: "Aksakallı heybetli amca", god: "Zeus", pts: "II", val: 2, img: "images/zeus.png", sym: "bolt" },
+  { title: "Bir arada üç köpek", god: "Kerberos", pts: "III", val: 3, img: "images/cerberus.png", sym: "cerberus" },
+  { title: "Omzunda çocuk taşıyan", god: "Atlas", pts: "II", val: 2, img: "images/atlas.png", sym: "globe" },
+  { title: "Baykuş figürü", god: "Athena", pts: "III", val: 3, img: "images/athena.png", sym: "owl" },
+  { title: "Kestaneci ya da mısırcı", god: "Hephaistos", pts: "I", val: 1, img: "images/hephaestus.png", sym: "forge" },
+  { title: "Balık tutan biri", god: "Poseidon", pts: "III", val: 3, img: "images/poseidon.png", sym: "trident" },
+  { title: "Camda kendine bakan", god: "Narkissos", pts: "I", val: 1, img: "images/narcissus.png", sym: "mirror" },
+  { title: "Geyik boynuzlu biri", god: "Artemis", pts: "II", val: 2, img: "images/artemis.png", sym: "bow" }
+];
+
+const K = "olympos27";
+let d = { i: 0, f: 0, b: Array(9).fill(0), p: ["Kullanıcı 1", "Kullanıcı 2"], named: false };
+try {
+  const saved = JSON.parse(localStorage.getItem(K));
+  if (saved) d = { ...d, ...saved };
+} catch (e) {}
+if (!Array.isArray(d.b) || d.b.length !== 9) d.b = Array(9).fill(0);
+if (!Array.isArray(d.p) || d.p.length !== 2) d.p = ["Kullanıcı 1", "Kullanıcı 2"];
+
+const save = () => { try { localStorage.setItem(K, JSON.stringify(d)); } catch (e) {} };
+const norm = t => t.toLocaleLowerCase("tr").replace(/ü/g, "u").replace(/ş/g, "s").replace(/ı/g, "i").replace(/ç/g, "c");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function renderTrail() {
+  const el = document.getElementById("trail");
+  el.innerHTML = S.map((_, idx) => {
+    const isDone = idx < d.i;
+    const isNow = idx === d.i;
+    const dotCls = isDone ? "dot done" : isNow ? "dot now" : "dot";
+    const line = idx < S.length - 1 ? `<span class="line${isDone ? " done" : ""}"></span>` : "";
+    return `<div class="step-dot"><span class="${dotCls}">${isDone ? "✓" : idx + 1}</span>${line}</div>`;
+  }).join("");
+}
+
+function hunt(msg = "") {
+  renderTrail();
+  const h = document.getElementById("hunt");
+  const s = S[d.i];
+
+  if (!s) {
+    h.innerHTML = `
+      <div class="hunt-art"><img src="images/zagreus.png" alt="" onerror="this.style.display='none'"></div>
+      <div class="hunt-watermark" aria-hidden="true">${ICONS.laurel}</div>
+      <div class="hunt-inner">
+        <div class="hunt-meta">
+          <span class="stop-badge">Olympos Tamamlandı</span>
+          <span class="deity-pill">${ICONS.laurel} 2027</span>
+        </div>
+        <p class="clue-text"><b>Av tamamlandı. Mutlu yıllar!</b><br>Olympos’tan İzmit’e uzanan yılbaşı destanı başarıyla sona erdi.</p>
+      </div>`;
+    return;
+  }
+
+  const art = d.f === 2 ? s.taskArt : s.clueArt;
+  const stageLabel = d.f === 0 ? "İpucu" : d.f === 1 ? "Rota" : "Görev";
+  const headerHtml = `
+    <div class="hunt-art"><img src="${art.img}" alt="" onerror="this.style.display='none'"></div>
+    <div class="hunt-watermark" aria-hidden="true">${ICONS[art.sym]}</div>
+    <div class="hunt-inner">
+      <div class="hunt-meta">
+        <span class="stop-badge">${d.i + 1}. durak / ${S.length} · ${stageLabel}</span>
+        <span class="deity-pill">${ICONS[art.sym]} ${art.god}</span>
+      </div>`;
+
+  if (!d.f) {
+    h.innerHTML = `${headerHtml}
+      <p class="clue-text">${s.clue}</p>
+      <input id="a" aria-label="Cevap" placeholder="Burası neresi?" autocomplete="off">
+      <button class="go" id="g">Cevabı dene</button>
+      <p class="err-msg">${msg}</p>
+    </div>`;
+    const inp = document.getElementById("a");
+    const submit = () => {
+      if (s.ans.some(x => norm(inp.value).includes(x))) {
+        d.f = 1; save(); hunt();
+      } else {
+        hunt("Kâhin başını salladı. Bir daha dene.");
+      }
+    };
+    document.getElementById("g").onclick = submit;
+    inp.onkeydown = e => { if (e.key === "Enter") submit(); };
+  } else if (d.f === 1) {
+    h.innerHTML = `${headerHtml}
+      <p class="clue-text">Doğru cevap: <b class="place-name">${s.place}</b>.<br>Oraya doğru yola çıkın.</p>
+      <button class="go" id="g">Vardık</button>
+    </div>`;
+    document.getElementById("g").onclick = () => { d.f = 2; save(); hunt(); };
+  } else {
+    h.innerHTML = `${headerHtml}
+      <p class="clue-text">${s.task}</p>
+      <button class="go" id="g">${d.i < S.length - 1 ? "Görev tamam, sonraki ipucu" : "Avı bitir"}</button>
+    </div>`;
+    document.getElementById("g").onclick = () => { d.i++; d.f = 0; save(); hunt(); };
+  }
+}
+
+function renderScores() {
+  let s1 = 0, s2 = 0;
+  B.forEach((item, i) => {
+    if (d.b[i] === 1) s1 += item.val;
+    else if (d.b[i] === 2) s2 += item.val;
+  });
+  const p1 = esc(d.p[0] || "Kullanıcı 1");
+  const p2 = esc(d.p[1] || "Kullanıcı 2");
+  document.getElementById("scores").innerHTML =
+    `<span class="score-pill score-p1">${p1} · ${s1}</span>` +
+    `<span class="score-pill score-p2">${p2} · ${s2}</span>`;
+  document.getElementById("bingoHint").innerHTML =
+    `Kutuya dokun: bir kez <b>${p1}</b> (mavi), iki kez <b>${p2}</b> (pembe), üçüncüde boşalır.`;
+}
+
+function grid() {
+  const G = document.getElementById("grid");
+  G.innerHTML = "";
+  B.forEach((item, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "bcard";
+    b.dataset.s = d.b[i];
+    b.setAttribute("aria-label", `${item.title} (${item.god}) ${item.pts}`);
+    b.innerHTML = `
+      <img class="bcard-art" src="${item.img}" alt="" loading="lazy" onerror="this.style.display='none'">
+      <div class="bcard-top">
+        <span class="bcard-sym" aria-hidden="true">${ICONS[item.sym]}</span>
+        <span class="bcard-pts">${item.pts}</span>
+      </div>
+      <div class="bcard-body">
+        <span class="bcard-title">${item.title}</span>
+        <span class="bcard-god">${item.god}</span>
+      </div>`;
+    b.onclick = () => {
+      d.b[i] = (d.b[i] + 1) % 3;
+      save();
+      grid();
+    };
+    G.append(b);
+  });
+  renderScores();
+}
+
+// Theme toggle
+const themeBtn = document.getElementById("themeBtn");
+const applyTheme = t => {
+  if (t) document.documentElement.dataset.theme = t;
+  const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  themeBtn.textContent = dark ? "☀️" : "🌙";
+};
+try { applyTheme(localStorage.getItem("olympos27_theme")); } catch (e) { applyTheme(); }
+themeBtn.onclick = () => {
+  const cur = document.documentElement.dataset.theme;
+  const isDark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme:dark)").matches;
+  const next = isDark ? "light" : "dark";
+  try { localStorage.setItem("olympos27_theme", next); } catch (e) {}
+  applyTheme(next);
+};
+
+// Name setup modal
+const nameModal = document.getElementById("nameModal");
+const nameForm = document.getElementById("nameForm");
+const p1Input = document.getElementById("p1Input");
+const p2Input = document.getElementById("p2Input");
+
+function openNameModal() {
+  p1Input.value = d.named && d.p[0] !== "Kullanıcı 1" ? d.p[0] : "";
+  p2Input.value = d.named && d.p[1] !== "Kullanıcı 2" ? d.p[1] : "";
+  nameModal.hidden = false;
+  p1Input.focus();
+}
+
+nameForm.onsubmit = e => {
+  e.preventDefault();
+  d.p = [
+    p1Input.value.trim() || "Kullanıcı 1",
+    p2Input.value.trim() || "Kullanıcı 2"
+  ];
+  d.named = true;
+  save();
+  nameModal.hidden = true;
+  renderScores();
+};
+
+document.getElementById("editNamesBtn").onclick = openNameModal;
+
+// Reset button
+let armed = 0;
+const resetBtn = document.getElementById("reset");
+resetBtn.onclick = () => {
+  if (!armed) {
+    armed = 1;
+    resetBtn.textContent = "Emin misin? Tekrar dokun";
+    resetBtn.classList.add("armed");
+    return;
+  }
+  armed = 0;
+  resetBtn.textContent = "Her şeyi sıfırla";
+  resetBtn.classList.remove("armed");
+  d = { i: 0, f: 0, b: Array(9).fill(0), p: ["Kullanıcı 1", "Kullanıcı 2"], named: false };
+  save();
+  hunt();
+  grid();
+  openNameModal();
+};
+
+hunt();
+grid();
+if (!d.named) openNameModal();
+</script>
+</body>
+</html>
